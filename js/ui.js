@@ -824,3 +824,47 @@ export function renderMessages(messages, currentUserId) {
 export function updateChatHeader(name) {
     if (chatHeaderName) chatHeaderName.textContent = name;
 }
+
+// Mobile Login Modal Handler
+const mobileLoginBtn = document.getElementById('mobile-login-trigger');
+const closeLoginBtn = document.getElementById('close-login-btn');
+const loginCard = document.getElementById('login-card');
+
+if (mobileLoginBtn && loginCard) {
+    mobileLoginBtn.addEventListener('click', () => {
+        loginCard.classList.add('active');
+        mobileLoginBtn.classList.add('hidden');
+    });
+}
+
+if (closeLoginBtn && loginCard) {
+    closeLoginBtn.addEventListener('click', () => {
+        loginCard.classList.remove('active');
+        if (mobileLoginBtn) mobileLoginBtn.classList.remove('hidden');
+    });
+}
+
+// Toggle Auth Form (Login vs Signup)
+export function toggleAuthForm(isSignup) {
+    const loginForm = document.getElementById('login-form');
+    const signupForm = document.getElementById('signup-form');
+    const authTitle = document.getElementById('auth-title');
+    const authSubtitle = document.getElementById('auth-subtitle');
+    const toggleBtn = document.getElementById('toggle-auth-btn');
+
+    if (!loginForm || !signupForm) return;
+
+    if (isSignup) {
+        loginForm.classList.add('hidden');
+        signupForm.classList.remove('hidden');
+        if (authTitle) authTitle.textContent = "Join the Hive";
+        if (authSubtitle) authSubtitle.textContent = "Create your account to start swapping skills.";
+        if (toggleBtn) toggleBtn.innerHTML = `Already have an account? <span class="font-bold underline decoration-2 decoration-blue-200 hover:decoration-blue-600 transition-all">Login</span>`;
+    } else {
+        signupForm.classList.add('hidden');
+        loginForm.classList.remove('hidden');
+        if (authTitle) authTitle.textContent = "Welcome Back";
+        if (authSubtitle) authSubtitle.textContent = "Enter your credentials to access the portal.";
+        if (toggleBtn) toggleBtn.innerHTML = `Don't have an account? <span class="font-bold underline decoration-2 decoration-blue-200 hover:decoration-blue-600 transition-all">Sign Up</span>`;
+    }
+}

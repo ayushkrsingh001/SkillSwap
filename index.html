@@ -266,13 +266,25 @@
                 </div>
 
                 <!-- Login Form Card -->
-                <div class="glass p-10 rounded-3xl w-full max-w-md text-center relative overflow-hidden shadow-2xl animate-slide-in-right opacity-0 hover-card-effect"
+                <div id="login-card"
+                    class="glass p-10 rounded-3xl w-full max-w-md text-center relative overflow-hidden shadow-2xl opacity-0 hover-card-effect"
                     style="animation-delay: 0.3s;">
+                    <!-- Mobile Close Button -->
+                    <button id="close-login-btn"
+                        class="lg:hidden absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-600 transition-colors bg-white/50 rounded-full">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M6 18L18 6M6 6l12 12">
+                            </path>
+                        </svg>
+                    </button>
+
                     <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-blue-500 to-purple-500">
                     </div>
-                    <div class="mb-8">
-                        <h2 class="text-3xl font-black text-slate-800">Welcome Back</h2>
-                        <p class="text-slate-500 mt-2">Enter your credentials to access the portal.</p>
+                    <div class="mb-6">
+                        <h2 id="auth-title" class="text-3xl font-black text-slate-800">Welcome Back</h2>
+                        <p id="auth-subtitle" class="text-slate-500 mt-2">Enter your credentials to access the portal.
+                        </p>
                     </div>
 
                     <form id="login-form" class="space-y-6">
@@ -293,6 +305,38 @@
                         </button>
                     </form>
 
+                    <form id="signup-form" class="space-y-6 hidden">
+                        <div class="floating-label-group text-left">
+                            <input type="text" id="signup-name" placeholder=" " required
+                                class="glass-input w-full bg-white/50">
+                            <label for="signup-name">Full Name</label>
+                        </div>
+                        <div class="floating-label-group text-left">
+                            <input type="email" id="signup-email" placeholder=" " required
+                                class="glass-input w-full bg-white/50">
+                            <label for="signup-email">University Email</label>
+                        </div>
+                        <div class="floating-label-group text-left">
+                            <input type="password" id="signup-password" placeholder=" " required
+                                class="glass-input w-full bg-white/50">
+                            <label for="signup-password">Password</label>
+                        </div>
+                        <button type="submit"
+                            class="glass-btn w-full py-4 rounded-xl font-bold text-lg shadow-lg shadow-blue-500/30 hover:shadow-blue-500/40 relative overflow-hidden group">
+                            <span class="relative z-10">CREATE ACCOUNT</span>
+                            <div class="shimmer-effect"></div>
+                        </button>
+                    </form>
+
+                    <div class="text-center mt-4">
+                        <button id="toggle-auth-btn"
+                            class="text-slate-500 hover:text-blue-600 font-medium transition-colors text-sm">
+                            Don't have an account? <span
+                                class="font-bold underline decoration-2 decoration-blue-200 hover:decoration-blue-600 transition-all">Sign
+                                Up</span>
+                        </button>
+                    </div>
+
                     <div class="mt-8 pt-6 border-t border-slate-200/60">
                         <button id="google-login-btn"
                             class="w-full bg-white hover:bg-slate-50 text-slate-700 font-bold py-3 px-4 rounded-xl flex items-center justify-center transition-all shadow-sm hover:shadow-md border border-slate-100">
@@ -302,6 +346,17 @@
                         </button>
                     </div>
                 </div>
+
+                <!-- Mobile Login Trigger Button -->
+                <button id="mobile-login-trigger"
+                    class="lg:hidden fixed bottom-6 left-6 right-6 z-40 glass-btn py-4 rounded-2xl font-black text-xl shadow-2xl animate-fade-in-up flex items-center justify-center gap-2 border border-white/40 backdrop-blur-xl">
+                    <span>Login to Portal</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1">
+                        </path>
+                    </svg>
+                </button>
             </section>
 
             <!-- About View -->
@@ -425,6 +480,446 @@
                     </div>
                 </div>
 
+                <!-- Expanded Details: Skill Universes -->
+                <div class="mt-24 mb-20">
+                    <div class="text-center mb-16 px-4">
+                        <h2 class="text-4xl lg:text-5xl font-black text-slate-800 mb-6">
+                            A Universe of <span
+                                class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">Possibilities</span>
+                        </h2>
+                        <p class="text-xl text-slate-600 max-w-2xl mx-auto">
+                            The campus is teeming with untapped potential. From hard sciences to creative arts, discover
+                            what your peers have to offer.
+                        </p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 px-4">
+                        <!-- Category 1 -->
+                        <div class="glass p-8 rounded-3xl hover-card-effect group">
+                            <div
+                                class="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                                </svg>
+                            </div>
+                            <h4 class="text-xl font-bold text-slate-800 mb-3">Code & Logic</h4>
+                            <p class="text-slate-500 text-sm leading-relaxed">
+                                Debug algorithms, master React hooks, or dive into Python data structures. Connect with
+                                CS majors who speak your language.
+                            </p>
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                <span
+                                    class="px-2 py-1 rounded-md bg-white/50 border border-slate-100 text-xs font-bold text-slate-500">Web
+                                    Dev</span>
+                                <span
+                                    class="px-2 py-1 rounded-md bg-white/50 border border-slate-100 text-xs font-bold text-slate-500">AI/ML</span>
+                            </div>
+                        </div>
+
+                        <!-- Category 2 -->
+                        <div class="glass p-8 rounded-3xl hover-card-effect group">
+                            <div
+                                class="w-14 h-14 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <h4 class="text-xl font-bold text-slate-800 mb-3">Arts & Media</h4>
+                            <p class="text-slate-500 text-sm leading-relaxed">
+                                Swap guitar riffs for Photoshop tricks. Whether it's video editing, digital art, or
+                                music theory, find your creative muse.
+                            </p>
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                <span
+                                    class="px-2 py-1 rounded-md bg-white/50 border border-slate-100 text-xs font-bold text-slate-500">Design</span>
+                                <span
+                                    class="px-2 py-1 rounded-md bg-white/50 border border-slate-100 text-xs font-bold text-slate-500">Music</span>
+                            </div>
+                        </div>
+
+                        <!-- Category 3 -->
+                        <div class="glass p-8 rounded-3xl hover-card-effect group">
+                            <div
+                                class="w-14 h-14 rounded-2xl bg-pink-50 text-pink-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <h4 class="text-xl font-bold text-slate-800 mb-3">Global Languages</h4>
+                            <p class="text-slate-500 text-sm leading-relaxed">
+                                Prepare for your semester abroad. Trade conversational Spanish for English essay
+                                editing. The world is your classroom.
+                            </p>
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                <span
+                                    class="px-2 py-1 rounded-md bg-white/50 border border-slate-100 text-xs font-bold text-slate-500">Spanish</span>
+                                <span
+                                    class="px-2 py-1 rounded-md bg-white/50 border border-slate-100 text-xs font-bold text-slate-500">Mandarin</span>
+                            </div>
+                        </div>
+
+                        <!-- Category 4 -->
+                        <div class="glass p-8 rounded-3xl hover-card-effect group">
+                            <div
+                                class="w-14 h-14 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <h4 class="text-xl font-bold text-slate-800 mb-3">Pure Sciences</h4>
+                            <p class="text-slate-500 text-sm leading-relaxed">
+                                Conquer Organic Chemistry or unravel the mysteries of Calculus. Get peer-to-peer
+                                tutoring that actually makes sense.
+                            </p>
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                <span
+                                    class="px-2 py-1 rounded-md bg-white/50 border border-slate-100 text-xs font-bold text-slate-500">Calculus</span>
+                                <span
+                                    class="px-2 py-1 rounded-md bg-white/50 border border-slate-100 text-xs font-bold text-slate-500">Physics</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Expanded Details: Methodology -->
+                <div class="glass rounded-[3rem] p-10 lg:p-20 relative overflow-hidden my-20">
+                    <div class="absolute inset-0 bg-gradient-to-br from-blue-50/50 via-white/20 to-purple-50/50 z-0">
+                    </div>
+                    <div
+                        class="absolute top-0 right-0 w-96 h-96 bg-blue-200/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2">
+                    </div>
+                    <div
+                        class="absolute bottom-0 left-0 w-96 h-96 bg-purple-200/20 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2">
+                    </div>
+
+                    <div class="relative z-10 flex flex-col lg:flex-row gap-16 items-center">
+                        <div class="lg:w-1/2 space-y-8">
+                            <span class="text-blue-600 font-bold tracking-widest uppercase text-sm">How it Works</span>
+                            <h2 class="text-4xl lg:text-5xl font-black text-slate-900 leading-tight">
+                                The Exchange <br>
+                                <span
+                                    class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">Protocol</span>
+                            </h2>
+                            <p class="text-lg text-slate-600 leading-relaxed">
+                                We've stripped away the price tags. In the Skill Swap economy, your time is the only
+                                asset that matters. Whether you're a Ph.D. candidate or a freshman, an hour of your time
+                                is worth exactly one hour of learning.
+                            </p>
+                            <ul class="space-y-6 mt-8">
+                                <li class="flex items-start gap-4">
+                                    <div
+                                        class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-sm mt-1">
+                                        1</div>
+                                    <div>
+                                        <h5 class="font-bold text-slate-800 text-lg">Post Your Signal</h5>
+                                        <p class="text-slate-500">List skills you can teach and what you want to learn.
+                                        </p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-4">
+                                    <div
+                                        class="w-8 h-8 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center font-bold text-sm mt-1">
+                                        2</div>
+                                    <div>
+                                        <h5 class="font-bold text-slate-800 text-lg">Connect & Vet</h5>
+                                        <p class="text-slate-500">Chat with verified peers. Check their ratings and
+                                            expertise.</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-4">
+                                    <div
+                                        class="w-8 h-8 rounded-full bg-pink-100 text-pink-600 flex items-center justify-center font-bold text-sm mt-1">
+                                        3</div>
+                                    <div>
+                                        <h5 class="font-bold text-slate-800 text-lg">Swap & Grow</h5>
+                                        <p class="text-slate-500">Meet up in the library or online. Exchange knowledge,
+                                            not cash.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="lg:w-1/2 w-full">
+                            <div class="glass-card p-8 rounded-2xl border border-white/60 relative">
+                                <div class="space-y-4">
+                                    <div class="flex items-end gap-3">
+                                        <div class="w-8 h-8 rounded-full bg-slate-200"></div>
+                                        <div class="glass p-3 rounded-2xl rounded-bl-none text-sm text-slate-700">Hey! I
+                                            saw you know Advanced Calculus?</div>
+                                    </div>
+                                    <div class="flex items-end gap-3 flex-row-reverse">
+                                        <div class="w-8 h-8 rounded-full bg-blue-200"></div>
+                                        <div
+                                            class="bg-blue-600 text-white p-3 rounded-2xl rounded-br-none text-sm shadow-lg shadow-blue-500/20">
+                                            Yeah! I'd love help with my react project in exchange.</div>
+                                    </div>
+                                    <div class="flex items-center justify-center py-4">
+                                        <div
+                                            class="px-4 py-2 bg-green-100 text-green-700 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-2">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M5 13l4 4L19 7"></path>
+                                            </svg>
+                                            Swap Confirmed
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Expanded Details: Community Features & Video Resources -->
+                <div class="mb-24">
+
+                    <!-- Section Header -->
+                    <div class="text-center px-4 mb-16">
+                        <span
+                            class="inline-block py-1 px-3 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-600 font-bold text-xs tracking-wider uppercase mb-4">
+                            Curated Learning Paths
+                        </span>
+                        <h2 class="text-4xl lg:text-5xl font-black text-slate-800 mb-6">
+                            Essential Developer <span
+                                class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">Skills</span>
+                        </h2>
+                        <p class="text-xl text-slate-600 max-w-2xl mx-auto">
+                            Don't know where to start? Check out these community-voted resources. Watch a primer, then
+                            find a partner to master the details with.
+                        </p>
+                    </div>
+
+                    <!-- Video Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 px-4">
+
+                        <!-- Video Card 1: HTML -->
+                        <div class="glass p-6 rounded-3xl group hover:scale-[1.02] transition-transform duration-300">
+                            <div class="relative rounded-2xl overflow-hidden shadow-lg mb-6 border-2 border-orange-100">
+                                <div
+                                    class="absolute inset-0 bg-orange-500/10 group-hover:bg-transparent transition-colors z-10 pointer-events-none">
+                                </div>
+                                <iframe class="w-full aspect-video" src="https://www.youtube.com/embed/BsDoLVMnmZs"
+                                    title="HTML One Shot" frameborder="0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                    allowfullscreen loading="lazy"></iframe>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="flex items-center gap-3">
+                                    <div
+                                        class="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center text-orange-600">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                                        </svg>
+                                    </div>
+                                    <h3 class="text-2xl font-bold text-slate-800">HTML5 Fundamentals</h3>
+                                </div>
+                                <p class="text-slate-500 text-sm leading-relaxed">
+                                    Start here. CodeWithHarry explains the skeleton of the internet.
+                                    <span class="block mt-2 font-medium text-orange-600">Why Swap? Build your first
+                                        portfolio together.</span>
+                                </p>
+                                <div class="flex flex-wrap gap-2 pt-2">
+                                    <span
+                                        class="px-3 py-1 bg-white border border-slate-100 rounded-full text-xs font-bold text-slate-500">#CodeWithHarry</span>
+                                    <span
+                                        class="px-3 py-1 bg-white border border-slate-100 rounded-full text-xs font-bold text-slate-500">#WebBasics</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Video Card 2: CSS -->
+                        <div class="glass p-6 rounded-3xl group hover:scale-[1.02] transition-transform duration-300">
+                            <div class="relative rounded-2xl overflow-hidden shadow-lg mb-6 border-2 border-blue-100">
+                                <div
+                                    class="absolute inset-0 bg-blue-500/10 group-hover:bg-transparent transition-colors z-10 pointer-events-none">
+                                </div>
+                                <iframe class="w-full aspect-video" src="https://www.youtube.com/embed/qHJjMvHLJdg"
+                                    title="CSS Tutorial" frameborder="0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                    allowfullscreen loading="lazy"></iframe>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="flex items-center gap-3">
+                                    <div
+                                        class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01">
+                                            </path>
+                                        </svg>
+                                    </div>
+                                    <h3 class="text-2xl font-bold text-slate-800">CSS Styling Masterclass</h3>
+                                </div>
+                                <p class="text-slate-500 text-sm leading-relaxed">
+                                    Learn Flexbox & Grid to make things look beautiful.
+                                    <span class="block mt-2 font-medium text-blue-600">Why Swap? Master responsive
+                                        layouts as a duo.</span>
+                                </p>
+                                <div class="flex flex-wrap gap-2 pt-2">
+                                    <span
+                                        class="px-3 py-1 bg-white border border-slate-100 rounded-full text-xs font-bold text-slate-500">#Frontend</span>
+                                    <span
+                                        class="px-3 py-1 bg-white border border-slate-100 rounded-full text-xs font-bold text-slate-500">#DesignFromScratch</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Video Card 3: Java -->
+                        <div class="glass p-6 rounded-3xl group hover:scale-[1.02] transition-transform duration-300">
+                            <div class="relative rounded-2xl overflow-hidden shadow-lg mb-6 border-2 border-red-100">
+                                <div
+                                    class="absolute inset-0 bg-red-500/10 group-hover:bg-transparent transition-colors z-10 pointer-events-none">
+                                </div>
+                                <iframe class="w-full aspect-video" src="https://www.youtube.com/embed/yRpLlJmRo2w"
+                                    title="Java Tutorial" frameborder="0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                    allowfullscreen loading="lazy"></iframe>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="flex items-center gap-3">
+                                    <div
+                                        class="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center text-red-600">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10">
+                                            </path>
+                                        </svg>
+                                    </div>
+                                    <h3 class="text-2xl font-bold text-slate-800">Java & DSA</h3>
+                                </div>
+                                <p class="text-slate-500 text-sm leading-relaxed">
+                                    Apna College's complete guide for placements.
+                                    <span class="block mt-2 font-medium text-red-600">Why Swap? Crush interviews with
+                                        mock sessions.</span>
+                                </p>
+                                <div class="flex flex-wrap gap-2 pt-2">
+                                    <span
+                                        class="px-3 py-1 bg-white border border-slate-100 rounded-full text-xs font-bold text-slate-500">#ApnaCollege</span>
+                                    <span
+                                        class="px-3 py-1 bg-white border border-slate-100 rounded-full text-xs font-bold text-slate-500">#FAANGPrep</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Video Card 4: Python -->
+                        <div class="glass p-6 rounded-3xl group hover:scale-[1.02] transition-transform duration-300">
+                            <div class="relative rounded-2xl overflow-hidden shadow-lg mb-6 border-2 border-green-100">
+                                <div
+                                    class="absolute inset-0 bg-green-500/10 group-hover:bg-transparent transition-colors z-10 pointer-events-none">
+                                </div>
+                                <iframe class="w-full aspect-video" src="https://www.youtube.com/embed/gfDE2a7MKjA"
+                                    title="Python Tutorial" frameborder="0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                    allowfullscreen loading="lazy"></iframe>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="flex items-center gap-3">
+                                    <div
+                                        class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-600">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                                        </svg>
+                                    </div>
+                                    <h3 class="text-2xl font-bold text-slate-800">Python 0-to-Hero</h3>
+                                </div>
+                                <p class="text-slate-500 text-sm leading-relaxed">
+                                    The language of AI and Data Science.
+                                    <span class="block mt-2 font-medium text-green-600">Why Swap? Build automation
+                                        scripts together.</span>
+                                </p>
+                                <div class="flex flex-wrap gap-2 pt-2">
+                                    <span
+                                        class="px-3 py-1 bg-white border border-slate-100 rounded-full text-xs font-bold text-slate-500">#FutureReady</span>
+                                    <span
+                                        class="px-3 py-1 bg-white border border-slate-100 rounded-full text-xs font-bold text-slate-500">#AI</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Video Card 5: JavaScript -->
+                        <div class="glass p-6 rounded-3xl group hover:scale-[1.02] transition-transform duration-300">
+                            <div class="relative rounded-2xl overflow-hidden shadow-lg mb-6 border-2 border-yellow-100">
+                                <div
+                                    class="absolute inset-0 bg-yellow-500/10 group-hover:bg-transparent transition-colors z-10 pointer-events-none">
+                                </div>
+                                <iframe class="w-full aspect-video" src="https://www.youtube.com/embed/onbBV0uFVpo"
+                                    title="JavaScript Tutorial" frameborder="0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                    allowfullscreen loading="lazy"></iframe>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="flex items-center gap-3">
+                                    <div
+                                        class="w-10 h-10 rounded-full bg-yellow-100 flex items-center justify-center text-yellow-600">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                        </svg>
+                                    </div>
+                                    <h3 class="text-2xl font-bold text-slate-800">JavaScript Mastery</h3>
+                                </div>
+                                <p class="text-slate-500 text-sm leading-relaxed">
+                                    The logic behind the web. Master DOM manipulation and async programming.
+                                    <span class="block mt-2 font-medium text-yellow-600">Why Swap? Pair program on
+                                        interactive game projects.</span>
+                                </p>
+                                <div class="flex flex-wrap gap-2 pt-2">
+                                    <span
+                                        class="px-3 py-1 bg-white border border-slate-100 rounded-full text-xs font-bold text-slate-500">#CodeWithHarry</span>
+                                    <span
+                                        class="px-3 py-1 bg-white border border-slate-100 rounded-full text-xs font-bold text-slate-500">#WebLogic</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Video Card 6: C++ & DSA -->
+                        <div class="glass p-6 rounded-3xl group hover:scale-[1.02] transition-transform duration-300">
+                            <div class="relative rounded-2xl overflow-hidden shadow-lg mb-6 border-2 border-indigo-100">
+                                <div
+                                    class="absolute inset-0 bg-indigo-500/10 group-hover:bg-transparent transition-colors z-10 pointer-events-none">
+                                </div>
+                                <iframe class="w-full aspect-video" src="https://www.youtube.com/embed/z9bZufPHFLU"
+                                    title="C++ Tutorial" frameborder="0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                    allowfullscreen loading="lazy"></iframe>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="flex items-center gap-3">
+                                    <div
+                                        class="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                                        </svg>
+                                    </div>
+                                    <h3 class="text-2xl font-bold text-slate-800">C++ for Placements</h3>
+                                </div>
+                                <p class="text-slate-500 text-sm leading-relaxed">
+                                    The gold standard for competitive programming.
+                                    <span class="block mt-2 font-medium text-indigo-600">Why Swap? Solve LeetCode
+                                        problems together.</span>
+                                </p>
+                                <div class="flex flex-wrap gap-2 pt-2">
+                                    <span
+                                        class="px-3 py-1 bg-white border border-slate-100 rounded-full text-xs font-bold text-slate-500">#ApnaCollege</span>
+                                    <span
+                                        class="px-3 py-1 bg-white border border-slate-100 rounded-full text-xs font-bold text-slate-500">#DSA</span>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                    </div>
+                </div>
+
                 <!-- CTA -->
                 <div class="text-center animate-fade-in-up" style="animation-delay: 0.6s;">
                     <button id="about-to-dashboard-btn"
@@ -433,7 +928,8 @@
                             Start Exploring
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                                    d="M13 7l5 5m0 0l-5 5m5-5H6">
+                                </path>
                             </svg>
                         </span>
                         <div class="shimmer-effect"></div>
@@ -458,7 +954,8 @@
                         <div class="bg-white/20 p-1 rounded-lg">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                                    d="M12 4v16m8-8H4"></path>
+                                    d="M12 4v16m8-8H4">
+                                </path>
                             </svg>
                         </div>
                         <span>Broadcast Signal</span>

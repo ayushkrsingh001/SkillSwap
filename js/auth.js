@@ -1,6 +1,6 @@
 // FILE: js/auth.js
 import { auth } from './firebase_config.js';
-import { signInWithEmailAndPassword, signOut, onAuthStateChanged, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, updateProfile } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 import { showDashboard, showLogin, updateUserInfo, showView } from './ui.js';
 
 // ... (imports remain same, just updating the line above)
@@ -14,6 +14,20 @@ export async function login(email, password) {
     } catch (error) {
         console.error("Login Error:", error);
         alert("Login Failed: " + error.message);
+    }
+}
+
+// Signup Function
+export async function signup(email, password, displayName) {
+    try {
+        const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+        if (displayName) {
+            await updateProfile(userCredential.user, { displayName: displayName });
+        }
+        console.log("Signed up:", userCredential.user.email);
+    } catch (error) {
+        console.error("Signup Error:", error);
+        alert("Signup Failed: " + error.message);
     }
 }
 
